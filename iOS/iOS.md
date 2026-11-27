@@ -8,6 +8,9 @@
 # UI (UIKit)
 - [[Auto Layout]]
 
+# 빌드·링킹
+- [[Static vs Dynamic Library · Framework]]
+
 # 보안
 - [[암호화와 보안의 기본 개념, 그리고 iOS 앱 보안을 위한 방안]]
 

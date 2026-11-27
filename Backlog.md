@@ -109,12 +109,12 @@
 
 #### 빌드·링킹
 
-- [ ] **정적 링크 vs 동적 링크**
 - [ ] **Mergeable Libraries**
-- [ ] **Static Framework vs Dynamic Framework vs Mergeable Library**
 - [ ] **dyld와 앱 런치 시퀀스**
 - [ ] **Mach-O 구조 (세그먼트·섹션·로드 커맨드)**
 - [ ] **번들과 리소스 조회 (`Bundle.main` / `Bundle(for:)` / `Bundle.module`)**
+- [ ] **Dead Code Stripping과 Swift 심볼의 no dead strip**
+- [ ] **SPM library type 생략 시 static · dynamic 선택 기준**
 
 #### 테스트
 
@@ -135,3 +135,4 @@
 - [x] **클로저 (Closure)** → [[클로저 (Closure)]] (2026-11-17)
 - [x] **weak / unowned** → [[weak]], [[unowned]] (2026-11-18)
 - [x] **side table** → [[side table]] (2026-11-20)
+- [x] **정적 링크 vs 동적 링크 / Static Framework vs Dynamic Framework** → [[Static vs Dynamic Library · Framework]] (2026-11-27)

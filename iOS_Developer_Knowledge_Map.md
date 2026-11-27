@@ -267,12 +267,12 @@
     - export options
 - 라이브러리와 링킹
     - XCFramework
-    - static library
-    - dynamic framework
-    - static linking
-    - dynamic linking
-    - linker
-    - dead code stripping
+    - [[Static vs Dynamic Library · Framework|static library]]
+    - [[Static vs Dynamic Library · Framework|dynamic framework]]
+    - [[Static vs Dynamic Library · Framework|static linking]]
+    - [[Static vs Dynamic Library · Framework|dynamic linking]]
+    - [[Static vs Dynamic Library · Framework|linker]]
+    - [[Static vs Dynamic Library · Framework|dead code stripping]]
     - symbol visibility
     - module stability
     - library evolution
