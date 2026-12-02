@@ -136,3 +136,4 @@
 - [x] **weak / unowned** → [[weak]], [[unowned]] (2026-11-18)
 - [x] **side table** → [[side table]] (2026-11-20)
 - [x] **정적 링크 vs 동적 링크 / Static Framework vs Dynamic Framework** → [[Static vs Dynamic Library · Framework]] (2026-11-27)
+- [x] **OOP & POP** → [[프로토콜 지향 프로그래밍 (POP)]] (2026-12-02)

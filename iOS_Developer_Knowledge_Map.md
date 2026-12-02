@@ -606,7 +606,7 @@
     - Environment pattern
     - Middleware pattern
 - 설계 원칙
-    - protocol-oriented programming
+    - [[프로토콜 지향 프로그래밍 (POP)|protocol-oriented programming]]
     - SOLID
     - KISS
     - DRY
