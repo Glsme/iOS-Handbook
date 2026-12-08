@@ -13,19 +13,29 @@
 ② 의존성 조회 — "이 상태를 읽는 뷰"를 이미 안다 (이전 body 실행 때 기록)
 ③ 무효화 — dirty 표시만 남기고 끝. 실행이 아니라 예약
    ↓ 같은 턴의 다른 변경들이 여기 합류 = 병합
-④ body 재호출 — 무효화된 뷰만. 새 뷰 값 트리 생성
-⑤ identity 매칭 — 새 결과를 이전 트리의 누구와 비교할지 (구조적 위치 + 타입)
-⑥ diffing — 이전 뷰와 최신 뷰 비교, 뭐가 달라졌나
-⑦ 렌더 반영 — 달라진 View만 다시 렌더 (Core Animation 커밋 → vsync)
+④ body 재호출 — 무효화된 뷰부터. 새 뷰 값 트리 생성
+⑤ identity 매칭 — 새 결과를 이전 트리의 누구와 비교할지 (구조적 위치 + 타입, 그 위에 얹힌 명시적 id)
+   ↓ 짝이 없으면 ⑥ 없이 파괴 + 재생성 (@State 리셋, transition)
+⑥ diffing — 짝지은 자식의 입력(저장 프로퍼티) 비교, 뭐가 달라졌나
+   ↺ 달라진 자식만 body 실행 → 그 자식 아래로 ④~⑥ 반복 (같으면 스킵)
+⑦ 렌더 반영 — 레이아웃 재계산 → 달라진 부분만 렌더 트리에 반영 (Core Animation 커밋 → vsync)
 ```
 - **무효화 = dirty 표시.** 같은 것의 두 이름이다 (스프레드시트의 "재계산 필요" 표시)
 - **②의 추적 단위는 상태 종류마다 다르다** — [[@State]]와 `@Observable`(iOS 17+)은 **읽은 프로퍼티** 단위지만,
   [[ObservableObject]]는 `objectWillChange` 신호 하나뿐이라 **객체** 단위다.
   후자는 뷰가 읽지도 않은 프로퍼티가 바뀌어도 그 객체를 가진 뷰가 통째로 무효화된다 ([[Diffing]])
 - 세 질문의 담당: **전 = 누구(의존성 ②③) · 사이 = 짝(identity ⑤) · 후 = 뭐(diffing ⑥)**.
-  "누구"는 body가 돌기 전에 답해야 하고(안 그러면 전부 돌려야 함), "뭐"는 body 산출물이 있어야 답할 수 있다
+  "누구"는 body가 돌기 전에 답해야 하고(안 그러면 전부 돌려야 함), "뭐"는 body 산출물이 있어야 답할 수 있다.
+  단 ②③이 정하는 건 **시작점**뿐이다 — 자식으로 번질지는 ⑥이 정한다. 무효화되지 않은 자식도 부모가 넘긴 입력이 달라지면 body가 돈다
+  (클로저 입력은 비교 불가라 항상 "달라짐" — [[Diffing]])
+- **⑤에서 짝이 없으면 ⑥으로 가지 않는다** — 비교 없이 파괴 + 재생성.
+  identity는 구조적 경로 위에 명시적 id(`.id()`, `ForEach`의 id)가 얹힌 것 ([[Identity]])
+- **⑦은 레이아웃을 포함한다** — 내용이 바뀌면 크기·위치를 다시 계산하고, 그 영향은 부모·형제로 번질 수 있다.
+  실제로 갱신되는 건 View struct(설명서)가 아니라 그 아래의 렌더 트리·레이어
 - 병합 타이밍은 고정 주기가 아니다 — **런루프 턴 끝에 몰아서, 단 프레임 데드라인(120Hz ≈ 8.3ms) 안에**.
-  핸들러는 동기로 끝까지 돌고 body는 그 뒤라서, 업데이트 패스는 언제나 그 턴의 최종 상태만 본다 (중간 상태를 "감지"하는 게 아니라 구조적으로 볼 수 없다)
+  동기 핸들러는 끝까지 돌고 body는 그 뒤라서, 업데이트 패스는 그 턴의 최종 상태만 본다 (중간 상태를 "감지"하는 게 아니라 구조적으로 볼 수 없다).
+  단 **async 함수는 실제로 일시 중단되는 `await`마다 턴이 끝난다** — `isLoading = true; await fetch(); isLoading = false`에서
+  로딩 표시가 화면에 나가는 이유. "최종 상태"는 await와 await 사이 구간 단위다
 
 > 의존성 그래프의 실제 자료구조(AttributeGraph)와 vsync 연동 방식은 비공개 구현.
 > 공개 확언 가능한 선은 "변경은 하나의 업데이트로 병합되고, 메인 스레드에서 프레임 데드라인 안에 돈다"까지
@@ -79,5 +89,6 @@ React·Flutter 비교는 [[값으로서의 View (View as Value)]]의 트레이�
 - WWDC21 "Demystify SwiftUI" (Session 10022) — 의존성 그래프, identity
 - WWDC23 "Demystify SwiftUI performance" (Session 10160) — 업데이트 주기, 프레임 데드라인
 - WWDC20 "Data Essentials in SwiftUI" (Session 10040) — 변경 병합
+- WWDC21 "Discover concurrency in SwiftUI" (Session 10019) — 런루프 틱과 `await`, 메인 액터에서의 상태 변경
 - WWDC21 "Add rich graphics to your SwiftUI app" — 트랜잭션·애니메이션
 - Apple 문서 `Transaction` · `withAnimation(_:_:)` · Core Animation Programming Guide (커밋 타이밍)
