@@ -63,7 +63,6 @@
 - [ ] **래퍼 합성 `@A @B var x`**
 - [ ] **`init(projectedValue:)`와 SE-0293**
 - [ ] **커스텀 래퍼 직접 작성 실습**
-- [ ] **제네릭 (Generics)**
 - [ ] **타입 소거 (Type Erasure)**
 - [ ] **`any`와 존재 타입 (Existential Type)**
 - [ ] **Mirror / 리플렉션**
@@ -123,6 +122,12 @@
 #### 아키텍처
 
 - [ ] **TCA (The Composable Architecture)**
+
+---
+
+## 진행 중
+
+- [ ] **제네릭 (Generics)**
 
 ---
 
