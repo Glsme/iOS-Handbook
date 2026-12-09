@@ -10,7 +10,7 @@
 
 ## 허브 노트
 
-- [[Swift]] · [[Swift_Concurrency]] · [[SwiftUI]] · [[Combine]] · [[iOS]]
+- [[Swift]] · [[Swift_Concurrency]] · [[SwiftUI]] · [[Combine]] · [[iOS]] · [[Architecture]]
 - [[CS]] · [[자료구조]] · [[알고리즘]]
 - [[기본기 8주 로드맵]]
 
@@ -532,7 +532,7 @@
     - MVVM
     - MVVM-C
     - MVP
-    - MVI
+    - [[MVI (Model-View-Intent)|MVI]]
     - VIPER
     - Clean Architecture
     - RIBs
