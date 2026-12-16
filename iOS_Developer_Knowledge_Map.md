@@ -156,7 +156,7 @@
     - protocol extension
 - 제네릭과 타입 추상화
     - associatedtype
-    - generic
+    - [[제네릭 (Generics)|generic]]
     - where clause
     - [[Opaque Type|opaque type]]
     - existentials

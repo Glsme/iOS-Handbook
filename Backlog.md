@@ -125,12 +125,6 @@
 
 ---
 
-## 진행 중
-
-- [ ] **제네릭 (Generics)**
-
----
-
 ## 완료
 
 - [x] **ARC (Automatic Reference Counting)** → [[ARC (Automatic Reference Counting)]] (2026-09-09)
@@ -143,3 +137,4 @@
 - [x] **정적 링크 vs 동적 링크 / Static Framework vs Dynamic Framework** → [[Static vs Dynamic Library · Framework]] (2026-11-27)
 - [x] **OOP & POP** → [[프로토콜 지향 프로그래밍 (POP)]] (2026-12-02)
 - [x] **MVI (Model-View-Intent)** → [[MVI (Model-View-Intent)]] (2026-12-09)
+- [x] **제네릭 (Generics)** → [[제네릭 (Generics)]] (2026-12-16)

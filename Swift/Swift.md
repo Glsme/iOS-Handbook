@@ -12,6 +12,7 @@
 - [[Opaque Type]]
 - [[Protocol]]
 - [[프로토콜 지향 프로그래밍 (POP)]]
+- [[제네릭 (Generics)]]
 
 # 메모리 관리
 - [[ARC (Automatic Reference Counting)]]
