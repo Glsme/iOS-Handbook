@@ -213,6 +213,7 @@ s.speak()   // 삐빅
 - [[값 의미론 (Value Semantics)]]
 - [[메서드 디스패치 (Method Dispatch)]]
 - [[Opaque Type]]
+- [[존재 타입 (Existential Type)]]
 - [[클로저 (Closure)]]
 - [[싱글톤 패턴 (Singleton Pattern)]]
 - [[Swift]]

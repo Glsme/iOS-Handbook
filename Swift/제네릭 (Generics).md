@@ -190,6 +190,7 @@ print(try decode(User.self, from: data))             // 문맥 없는 자리: �
 
 ### 관련
 - [[Opaque Type]] — `some`의 결정권, `any`와의 대비
+- [[존재 타입 (Existential Type)]] — `any P`의 상자와 사용 제한
 - [[Protocol]] — 제약의 재료
 - [[메서드 디스패치 (Method Dispatch)]] — witness table 경유 호출
 - [[Equatable]] — 제약 예시의 단골

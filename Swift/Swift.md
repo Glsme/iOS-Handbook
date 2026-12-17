@@ -17,6 +17,9 @@
 
 # 메모리 관리
 - [[ARC (Automatic Reference Counting)]]
+- [[weak]]
+- [[unowned]]
+- [[side table]]
 
 # 런타임
 - [[메서드 디스패치 (Method Dispatch)]]

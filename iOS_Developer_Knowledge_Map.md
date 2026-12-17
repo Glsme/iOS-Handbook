@@ -406,7 +406,7 @@
     - [[@StateObject]]
     - [[@ObservedObject]]
     - [[@EnvironmentObject]]
-    - @Environment
+    - [[@Environment]]
     - @Bindable
     - @Observable
     - @AppStorage

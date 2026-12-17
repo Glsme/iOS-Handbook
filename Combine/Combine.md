@@ -13,6 +13,10 @@
 # Cancellabe
 - [[Cancellabe]]
 
+# Operator
+- [[debounce]]
+- [[throttle]]
+
 # SwiftUI 연동
 - [[@Published]]
 - [[ObservableObject]]
