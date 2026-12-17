@@ -159,8 +159,8 @@
     - [[제네릭 (Generics)|generic]]
     - where clause
     - [[Opaque Type|opaque type]]
-    - existentials
-    - any
+    - [[존재 타입 (Existential Type)|existentials]]
+    - [[존재 타입 (Existential Type)|any]]
     - [[Opaque Type|some]]
 - 에러 처리
     - Result

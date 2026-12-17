@@ -55,7 +55,7 @@ vtable · witness table · 타입 메타데이터는 컴파일 시점에 만들�
    참조 → 인스턴스 헤더 → 타입 메타데이터 → vtable 슬롯 N → 구현
 
 ② any P — 표가 값과 함께 포장돼 온다
-   [ 값 3워드 ][ Value Witness Table ][ Protocol Witness Table ]
+   [ 값 버퍼 3워드 ][ 타입 메타데이터 ][ Protocol Witness Table ]
    상자에서 PWT를 꺼냄 → 슬롯 N → 구현
 
 ③ 제네릭 <T: P> — 표가 인자로 따로 온다
@@ -107,7 +107,7 @@ vtable은 그 class를 컴파일할 때 만들어지고, 그 순간 메서드 �
                                   그 슬롯은 thunk를 가리키고, thunk가 다시 vtable을 탄다
 ```
 
-struct가 채택했다면 **vtable은 존재조차 하지 않는다.** vtable은 PWT의 대안이 아니라 **PWT 다음 단계**로만 등장한다. 이는 [[Opaque Type]]에서 미정리로 남겨 둔 "상자에 실린 두 테이블"의 뒷부분이기도 하다 — VWT는 복사·파괴 같은 생명주기 설명서, PWT는 메서드 호출이 거쳐 가는 주소록이다.
+struct가 채택했다면 **vtable은 존재조차 하지 않는다.** vtable은 PWT의 대안이 아니라 **PWT 다음 단계**로만 등장한다. 이는 [[Opaque Type]]에서 미정리로 남겨 둔 "상자에 실린 두 테이블"의 뒷부분이기도 하다 — VWT는 복사·파괴 같은 생명주기 설명서, PWT는 메서드 호출이 거쳐 가는 주소록이다. 상자에 직접 실린 것은 타입 메타데이터와 PWT이고, VWT는 그 메타데이터를 거쳐 찾는다([[존재 타입 (Existential Type)]]).
 
 ### 대안과 트레이드오프
 

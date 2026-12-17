@@ -13,6 +13,7 @@
 - [[Protocol]]
 - [[프로토콜 지향 프로그래밍 (POP)]]
 - [[제네릭 (Generics)]]
+- [[존재 타입 (Existential Type)]]
 
 # 메모리 관리
 - [[ARC (Automatic Reference Counting)]]

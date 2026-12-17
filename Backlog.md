@@ -64,7 +64,6 @@
 - [ ] **`init(projectedValue:)`와 SE-0293**
 - [ ] **커스텀 래퍼 직접 작성 실습**
 - [ ] **타입 소거 (Type Erasure)**
-- [ ] **`any`와 존재 타입 (Existential Type)**
 - [ ] **Mirror / 리플렉션**
 - [ ] **Never / uninhabited type**
 - [ ] **memberwise initializer 합성 규칙**
@@ -138,3 +137,4 @@
 - [x] **OOP & POP** → [[프로토콜 지향 프로그래밍 (POP)]] (2026-12-02)
 - [x] **MVI (Model-View-Intent)** → [[MVI (Model-View-Intent)]] (2026-12-09)
 - [x] **제네릭 (Generics)** → [[제네릭 (Generics)]] (2026-12-16)
+- [x] **`any`와 존재 타입 (Existential Type)** → [[존재 타입 (Existential Type)]] (2026-12-17)
